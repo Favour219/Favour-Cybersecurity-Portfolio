@@ -252,3 +252,45 @@ The event is consistent with a Windows service configuration change that may be 
 No specific indicators of malicious activity were identified in the available event details.
 
 Further investigation would require correlating the event with Windows Update activity, administrative actions, and other System log events.
+
+## Event Investigation 6
+
+### Event ID 508 - ESENT Disk Write Performance Warning
+
+#### Event Details
+
+- Event ID: 508
+- Event Source: ESENT
+- Log Name: Application
+- Event Level: Warning
+- Task Category: Performance
+- Date and Time: 31/12/2026 11:13:44
+- Computer Name: DESKTOP-GE2MMDT
+- Process: wuaueng.dll
+- Database Component: SUS20ClientDataStore
+- Affected File: C:\Windows\SoftwareDistribution\DataStore\Logs\edb.log
+- Operation: Disk Write
+- Data Written: 4096 bytes
+- Write Duration: 37 seconds
+
+#### Analysis
+
+The Windows Application log recorded an ESENT warning involving a disk write operation performed by the Windows Update datastore.
+
+The system successfully wrote 4096 bytes to the database log file, but the operation took approximately 37 seconds.
+
+This duration is unusually long for a small disk write operation.
+
+The warning may indicate storage contention, virtual disk performance limitations, heavy disk activity, or underlying storage problems.
+
+Because the system runs inside Oracle VirtualBox, virtual storage overhead or host resource contention may have contributed to the delay.
+
+However, the event alone does not establish the underlying cause.
+
+#### Conclusion
+
+The event indicates a disk write performance issue affecting the Windows Update datastore.
+
+No direct evidence of malicious activity was identified.
+
+Further investigation should include reviewing related ESENT warnings, monitoring disk performance, and checking the virtual machine's storage configuration.
