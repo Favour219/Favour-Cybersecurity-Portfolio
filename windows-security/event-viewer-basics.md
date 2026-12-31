@@ -170,6 +170,11 @@ Further investigation would require correlating the event with expected user act
 - Caller Process: C:\Windows\System32\svchost.exe
 - Source IP Address: 127.0.0.1
 - Source Port: 0
+- Logon Process: User32
+- Authentication Package: Negotiate
+- Transited Services: -
+- Package Name (NTLM only): -
+- Key Length: 0
 
 #### Analysis
 
@@ -184,6 +189,18 @@ The status code 0xC000006D indicates invalid credentials, while substatus 0xC000
 The source IP address 127.0.0.1 is the IPv4 loopback address, suggesting that the authentication attempt originated locally.
 
 Only one matching failed logon event was identified in the available Security log.
+
+#### Authentication Analysis
+
+The Logon Process was recorded as User32, which is consistent with an interactive Windows logon.
+
+The Authentication Package was Negotiate, indicating that Windows used its authentication negotiation mechanism.
+
+No transited services or NTLM-specific package name were recorded.
+
+The Key Length was 0, which does not independently indicate malicious activity.
+
+These findings are consistent with a failed local interactive authentication attempt involving the Favour account.
 
 #### Conclusion
 
