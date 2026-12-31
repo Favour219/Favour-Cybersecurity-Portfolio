@@ -75,3 +75,37 @@ Limiting Security log access helps protect audit information from unauthorized u
 #### Conclusion
 
 No suspicious activity was identified. The event appears to be normal Windows service activity.
+
+
+## Event Investigation 2
+
+### Event ID 4624 - Windows Service Logon
+
+#### Event Details
+
+- Event ID: 4624
+- Log Name: Security
+- Date and Time: 31/12/2026 08:04:44
+- Computer Name: DESKTOP-GE2MMDT
+- Account Name: SYSTEM
+- Account Domain: NT AUTHORITY
+- Logon Type: 5
+- Elevated Token: Yes
+
+#### Analysis
+
+The Windows Security log recorded a successful authentication event involving the built-in SYSTEM account.
+
+The event was classified as Logon Type 5, indicating that a Windows service successfully logged on.
+
+The elevated token indicates that the session was granted elevated privileges.
+
+This activity is consistent with normal Windows service operations.
+
+#### Conclusion
+
+The event appears consistent with legitimate Windows service activity.
+
+No specific indicators of malicious activity were identified in the fields examined.
+
+Further investigation would require correlating the event with related process and service activity.
