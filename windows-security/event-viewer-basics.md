@@ -58,7 +58,7 @@ This event represents a successful service logon performed by the built-in SYSTE
 
 The process responsible for the logon was services.exe, which is used by Windows to manage system services.
 
-The activity appears legitimate because SYSTEM is a trusted Windows account and service logons are common during normal operating system operations.
+The event is consistent with normal Windows service activity because it involves the built-in SYSTEM account, Logon Type 5, and services.exe. However, these characteristics alone do not establish that the activity is authorized.
 
 #### Conclusion
 
