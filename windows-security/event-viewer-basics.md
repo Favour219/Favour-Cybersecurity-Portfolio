@@ -149,3 +149,46 @@ The event is consistent with a successful interactive logon by the local account
 No specific indicators of malicious activity were identified in the available event details.
 
 Further investigation would require correlating the event with expected user activity and related authentication events.
+
+## Event Investigation 4
+
+### Event ID 4625 - Failed Interactive Logon
+
+#### Event Details
+
+- Event ID: 4625
+- Event Name: Failed Logon
+- Log Name: Security
+- Date and Time: 01/09/2026 11:46:21
+- Computer Name: DESKTOP-GE2MMDT
+- Account Name: Favour
+- Account Domain: DESKTOP-GE2MMDT
+- Logon Type: 2 (Interactive)
+- Failure Reason: Unknown user name or bad password
+- Status Code: 0xC000006D
+- Substatus Code: 0xC000006A
+- Caller Process: C:\Windows\System32\svchost.exe
+- Source IP Address: 127.0.0.1
+- Source Port: 0
+
+#### Analysis
+
+The Windows Security log recorded a failed interactive logon attempt involving the local user account Favour.
+
+Event ID 4625 indicates that authentication was unsuccessful.
+
+Logon Type 2 identifies the attempt as interactive authentication.
+
+The status code 0xC000006D indicates invalid credentials, while substatus 0xC000006A indicates an incorrect password.
+
+The source IP address 127.0.0.1 is the IPv4 loopback address, suggesting that the authentication attempt originated locally.
+
+Only one matching failed logon event was identified in the available Security log.
+
+#### Conclusion
+
+The event is consistent with a failed local interactive logon caused by an incorrect password.
+
+No evidence of repeated authentication failures or brute-force activity was identified in the available records.
+
+Further investigation would require correlating the event with user activity and other authentication logs.
