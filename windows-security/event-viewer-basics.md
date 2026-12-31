@@ -50,6 +50,7 @@ Successful authentication events help analysts determine who accessed a system a
 - Account Domain: NT AUTHORITY
 - Logon Type: 5
 - Process Name: C:\Windows\System32\services.exe
+- Date and Time: 02/09/2026 12:36:17
 
 #### Analysis
 
@@ -59,23 +60,25 @@ The process responsible for the logon was services.exe, which is used by Windows
 
 The activity appears legitimate because SYSTEM is a trusted Windows account and service logons are common during normal operating system operations.
 
-## Observation
+#### Conclusion
+
+The event is consistent with normal Windows service activity. No specific indicators of malicious behavior were identified in the available event details.
+
+## Additional Security Observation: Event Log Access Control
 
 When logged in as the standard user account (labuser), Event Viewer was unable to access the Windows Security log.
 
-Error:
+### Error Encountered
+
 "Access is denied (5)"
 
-Analysis:
-Access to Security logs requires elevated privileges. Standard user accounts have restricted access to sensitive security information.
+### Analysis
 
-Security Relevance:
-Limiting Security log access helps protect audit information from unauthorized users.
+Access to Windows Security logs is restricted by permissions. The standard user account (labuser) was unable to access the Security log.
 
-#### Conclusion
+### Security Relevance
 
-No suspicious activity was identified. The event appears to be normal Windows service activity.
-
+Restricting access to security logs helps protect sensitive audit information from unauthorized access.
 
 ## Event Investigation 2
 
