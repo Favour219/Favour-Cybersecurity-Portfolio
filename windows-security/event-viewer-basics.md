@@ -205,3 +205,43 @@ These findings are consistent with a failed local interactive authentication att
 #### Conclusion
 
 The event is consistent with a failed local interactive logon involving an incorrect password. Only one Event ID 4625 was identified in the available Security log, providing insufficient evidence to conclude that a brute-force attack occurred
+
+## Event Investigation 5
+
+### Event ID 7040 - Windows Service Configuration Change
+
+#### Event Details
+
+- Event ID: 7040
+- Event Name: Service Startup Configuration Change
+- Log Name: System
+- Source: Service Control Manager
+- Date and Time: 31/12/2026 11:08:36
+- Computer Name: DESKTOP-GE2MMDT
+- User: SYSTEM
+- Service Name: Background Intelligent Transfer Service (BITS)
+- Previous Startup Type: Automatic
+- New Startup Type: Manual (Demand Start)
+- Event Level: Information
+
+#### Analysis
+
+The Windows System log recorded a change to the startup configuration of the Background Intelligent Transfer Service (BITS).
+
+The service startup type changed from Automatic to Manual.
+
+BITS is a legitimate Windows service used for background file transfers, including Windows Update downloads.
+
+Service configuration changes can occur during legitimate system maintenance, software installation, or administrative activity.
+
+However, similar changes may also occur during unauthorized system modifications.
+
+Event ID 7040 confirms that the service configuration changed but does not independently identify who initiated the change or why.
+
+#### Conclusion
+
+The event is consistent with a Windows service configuration change that may be associated with routine system maintenance.
+
+No specific indicators of malicious activity were identified in the available event details.
+
+Further investigation would require correlating the event with Windows Update activity, administrative actions, and other System log events.
