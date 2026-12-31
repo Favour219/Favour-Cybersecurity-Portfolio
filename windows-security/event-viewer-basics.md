@@ -297,7 +297,7 @@ However, the event alone does not establish the underlying cause.
 
 #### Conclusion
 
-The event indicates a disk write performance issue affecting the Windows Update datastore.
+The event records an unusually slow disk write involving the Windows Update datastore. The underlying cause remains undetermined.
 
 No direct evidence of malicious activity was identified.
 
