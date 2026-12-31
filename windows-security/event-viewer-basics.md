@@ -112,3 +112,40 @@ The event appears consistent with legitimate Windows service activity.
 No specific indicators of malicious activity were identified in the fields examined.
 
 Further investigation would require correlating the event with related process and service activity.
+
+## Event Investigation 3
+
+### Event ID 4624 - Successful Interactive User Logon
+
+#### Event Details
+
+- Event ID: 4624
+- Event Name: Successful Logon
+- Log Name: Security
+- Date and Time: 31/12/2026 07:57:22
+- Computer Name: DESKTOP-GE2MMDT
+- Account Name: Favour
+- Account Domain: DESKTOP-GE2MMDT
+- Logon Type: 2 (Interactive)
+- Elevated Token: No
+- Logon ID: 0x11C500
+
+#### Analysis
+
+The Windows Security log recorded a successful interactive logon involving the local user account Favour.
+
+Event ID 4624 indicates that Windows successfully created a logon session.
+
+Logon Type 2 confirms that the authentication occurred through an interactive logon session.
+
+The Elevated Token field was set to No, indicating that the session did not receive an elevated security token.
+
+This event demonstrates how Windows records successful user authentication.
+
+#### Conclusion
+
+The event is consistent with a successful interactive logon by the local account Favour.
+
+No specific indicators of malicious activity were identified in the available event details.
+
+Further investigation would require correlating the event with expected user activity and related authentication events.
