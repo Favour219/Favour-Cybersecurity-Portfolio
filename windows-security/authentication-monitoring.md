@@ -97,3 +97,43 @@ No evidence of brute-force activity was identified from this single controlled f
 - Event timestamps and account names help correlate security events with known activity.
 - A single failed authentication attempt does not independently indicate malicious activity.
 - Controlled testing helps validate Windows security logging.
+
+## Investigation 2: Authentication Event Correlation
+
+### Investigation Objective
+
+Correlate a controlled failed interactive logon with subsequent Windows authentication events.
+
+### Authentication Timeline
+
+| Date | Time | Event ID | Account | Logon Type | Result |
+|------|------|----------|---------|------------|--------|
+| 01/01/2027 | 05:56:43 | 4625 | labuser | 2 (Interactive) | Failed |
+| 01/01/2027 | 05:58:57 | 4624 | SYSTEM | 5 (Service) | Successful |
+| 01/01/2027 | 05:59:18 | 4624 | Favour | 2 (Interactive) | Successful |
+
+### Analysis
+
+The Windows Security log recorded a failed interactive authentication attempt involving the labuser account.
+
+Approximately two minutes later, a successful service logon involving the SYSTEM account was recorded.
+
+A subsequent successful interactive logon involving the Favour account occurred at 05:59:18.
+
+The SYSTEM service logon is distinct from the interactive user authentication events.
+
+The successful Favour logon occurred approximately two minutes and thirty-five seconds after the failed labuser attempt.
+
+Based on the known controlled lab procedure, the sequence is consistent with a deliberately failed labuser authentication followed by a successful administrator sign-in.
+
+However, the event records alone do not establish that the same person initiated both authentication attempts.
+
+### Analyst Conclusion
+
+The observed events are consistent with the controlled authentication exercise performed in the Windows SOC-Lab.
+
+The failed labuser logon and successful Favour logon involved different accounts and should not be interpreted as a successful authentication following a failed password attempt against the same account.
+
+No evidence of brute-force activity was identified in the examined sequence.
+
+Further investigation would require reviewing additional authentication events and source information.
