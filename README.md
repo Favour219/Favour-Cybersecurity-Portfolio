@@ -60,8 +60,8 @@ are completed throughout this 84-day cybersecurity roadmap.
 - ✅ Day 2 — Home Lab Architecture
 - ✅ Day 3 — Windows VM Setup
 - ✅ Day 4 — Windows Event Viewer
-- ⬜ Day 5 — Windows Security Event IDs
-- ⬜ Day 6 — Sysmon Installation & Configuration
+- ✅ Day 5 — Windows Security Event IDs
+- ✅ Day 6 — Sysmon Installation & Configuration
 - ⬜ Day 7 — Sysmon Event Analysis
 - ⬜ Day 8 — PowerShell Logging
 - ⬜ Day 9 — Account & Authentication Monitoring
