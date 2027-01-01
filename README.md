@@ -27,10 +27,14 @@ investigation, and security reporting.
 
 ## Tools & Technologies
 
+## Tools Used
 - Windows
+- Oracle VirtualBox
 - Git & GitHub
+- Windows Event Viewer
+
+##Tools Being Learned
 - PowerShell
-- Event Viewer
 - Sysmon
 - Splunk
 - Wazuh
@@ -39,8 +43,25 @@ investigation, and security reporting.
 
 ## Featured Investigations
 
-Practical investigations and security projects will be added here as they
-are completed throughout this 84-day cybersecurity roadmap.
+## Featured Investigations
+
+### Windows Event Viewer Fundamentals
+Investigated Windows authentication events, service configuration
+changes, and application performance warnings.
+
+[View Investigation](windows-security/event-viewer-basics.md)
+
+### Windows Security Event ID Analysis
+Correlated successful logons, user-initiated logoffs, and privileged
+service logons.
+
+[View Investigation](windows-security/windows-event-id-reference.md)
+
+### Windows Authentication Monitoring
+Generated and investigated a controlled failed authentication attempt
+and correlated related Windows Security events.
+
+[View Investigation](windows-security/authentication-monitoring.md)
 
 ### Planned Areas
 
@@ -54,18 +75,24 @@ are completed throughout this 84-day cybersecurity roadmap.
 
 ## Learning Progress
 
-### 84-Day Cybersecurity Roadmap
+### 84-Day Cybersecurity Learning Roadmap
 
 - ✅ Day 1 — Portfolio & GitHub Foundations
 - ✅ Day 2 — Home Lab Architecture
 - ✅ Day 3 — Windows VM Setup
 - ✅ Day 4 — Windows Event Viewer
 - ✅ Day 5 — Windows Security Event IDs
-- ✅ Day 6 — Sysmon Installation & Configuration
-- ⬜ Day 7 — Sysmon Event Analysis
-- ⬜ Day 8 — PowerShell Logging
-- ⬜ Day 9 — Account & Authentication Monitoring
-- ⬜ Day 10 — Process & Persistence Analysis
+- ⬜ Day 6 — Introduction to PowerShell Logging
+- ⬜ Day 7 — Week 1 Review
+- ⬜ Day 8 — Sysmon Installation & Configuration
+- ⬜ Day 9 — Sysmon Process Creation Analysis
+- ⬜ Day 10 — Sysmon Network Connection Analysis
+
+### Additional Practical Investigations
+
+- ✅ Windows Authentication Monitoring
+- ✅ Controlled Failed Logon Investigation
+- ✅ Windows Authentication Event Correlation
 
 *Progress will be updated as each stage of the roadmap is completed.*
 
