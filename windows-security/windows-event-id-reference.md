@@ -2,7 +2,7 @@
 
 ## Objective
 
-Investigate Windows authentication events and correlate successful logons with user-initiated logoffs using Windows Security logs.
+Investigate Windows authentication and privileged logon events by correlating Event IDs 4624, 4634, 4647, and 4672 using account information, timestamps, and Logon IDs.
 
 ## Lab Environment
 
@@ -106,7 +106,7 @@ Correlate a successful Windows service logon with the assignment of sensitive pr
 
 Both events involved the built-in SYSTEM account and shared the same Logon ID (0x3E7).
 
-The matching account, computer name, timestamp, and Logon ID provide strong evidence that the events relate to the same service logon context.
+The matching timestamp, account information, computer name, and Logon ID indicate that Event IDs 4624 and 4672 are associated with the same SYSTEM service logon context. However, because SYSTEM commonly uses Logon ID 0x3E7, this identifier alone cannot uniquely establish session identity.
 
 ### Privileges Identified
 
