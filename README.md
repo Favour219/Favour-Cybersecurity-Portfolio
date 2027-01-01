@@ -27,21 +27,21 @@ investigation, and security reporting.
 
 ## Tools & Technologies
 
-## Tools Used
+### Tools Used
+
 - Windows
 - Oracle VirtualBox
 - Git & GitHub
 - Windows Event Viewer
 
-##Tools Being Learned
+### Tools Being Learned
+
 - PowerShell
 - Sysmon
 - Splunk
 - Wazuh
 - Wireshark
 - Python
-
-## Featured Investigations
 
 ## Featured Investigations
 
