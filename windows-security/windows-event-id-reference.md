@@ -137,6 +137,8 @@ However, Event ID 4672 records privilege assignment, not the actual use of those
 
 The activity is consistent with normal Windows service operations.
 
+The matching timestamp, account information, computer name, and Logon ID indicate that Event IDs 4624 and 4672 are associated with the same SYSTEM service logon context. However, because SYSTEM commonly uses Logon ID 0x3E7, this identifier alone cannot uniquely establish session identity.
+
 ### Analyst Conclusion
 
 The two events are consistent with a legitimate SYSTEM service logon and associated privilege assignment.
