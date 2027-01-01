@@ -2,7 +2,7 @@
 
 ## Objective
 
-Investigate Windows authentication activity by establishing a failed logon baseline, generating a controlled authentication failure, and analyzing the resulting Windows Security event.
+Investigate Windows authentication activity by establishing a failed logon baseline, generating a controlled authentication failure, and correlating subsequent successful and failed logon events using Windows Security logs.
 
 ## Lab Environment
 
@@ -88,16 +88,6 @@ The event confirms that Windows recorded the failed interactive authentication a
 
 No evidence of brute-force activity was identified from this single controlled failure.
 
-## Lessons Learned
-
-- Windows Event ID 4625 records failed authentication attempts.
-- Establishing a baseline helps distinguish existing events from newly generated activity.
-- Logon Type 2 identifies interactive authentication.
-- Authentication status and substatus codes help explain why a logon failed.
-- Event timestamps and account names help correlate security events with known activity.
-- A single failed authentication attempt does not independently indicate malicious activity.
-- Controlled testing helps validate Windows security logging.
-
 ## Investigation 2: Authentication Event Correlation
 
 ### Investigation Objective
@@ -137,3 +127,14 @@ The failed labuser logon and successful Favour logon involved different accounts
 No evidence of brute-force activity was identified in the examined sequence.
 
 Further investigation would require reviewing additional authentication events and source information.
+
+## Lessons Learned
+
+- Windows Event ID 4625 records failed authentication attempts.
+- Establishing a baseline helps distinguish existing events from newly generated activity.
+- Logon Type 2 identifies interactive authentication.
+- Authentication status and substatus codes help explain why a logon failed.
+- Event timestamps and account names help correlate security events with known activity.
+- A single failed authentication attempt does not independently indicate malicious activity.
+- Controlled testing helps validate Windows security logging.
+- Authentication events occurring close together do not necessarily involve the same account or represent the same activity.
