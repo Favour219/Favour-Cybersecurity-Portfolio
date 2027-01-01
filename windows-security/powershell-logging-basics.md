@@ -157,4 +157,55 @@ The presence of Event ID 4104 demonstrated that some PowerShell script block tel
 
 However, comprehensive command-level logging was not verified.
 
-The
+The absence of the policy registry keys indicates that enhanced logging was not explicitly configured through those locations.
+
+## PowerShell Command History
+
+The Get-History command displayed eight previously executed commands from the active PowerShell session.
+
+These included:
+
+1. Get-Date
+2. Get-Process
+3. Get-Service
+4. Get-LocalUser
+5. Get-NetTCPConnection
+6. Get-ItemProperty
+7. Test-Path (ScriptBlockLogging)
+8. Test-Path (ModuleLogging)
+
+This confirmed that PowerShell retained the commands in the current session.
+
+However, session command history is different from Windows Event Log telemetry.
+
+Command history alone is insufficient for reliable centralized security monitoring.
+
+## Analyst Conclusion
+
+The Windows SOC-Lab successfully executed five read-only PowerShell commands.
+
+PowerShell session history retained the commands executed during the exercise.
+
+The PowerShell Operational log contained Event ID 4104 records, including module-generated script block content.
+
+No Event ID 4103 records were identified in the available log.
+
+The ScriptBlockLogging and ModuleLogging policy registry keys were absent.
+
+These findings demonstrate partial PowerShell telemetry visibility, but comprehensive command-level logging was not established.
+
+Further investigation would require reviewing additional PowerShell logging settings and validating enhanced logging in a controlled lab environment.
+
+## Lessons Learned
+
+- PowerShell provides useful system administration and investigation commands.
+- Get-Process helps identify running processes and process IDs.
+- Get-Service helps examine Windows service states.
+- Get-LocalUser helps establish a local account baseline.
+- Get-NetTCPConnection provides visibility into TCP endpoints.
+- Event ID 4104 can contain PowerShell script block content.
+- Event ID 4103 is associated with module logging.
+- Script block events may contain module-generated code rather than directly entered commands.
+- Session command history differs from Windows Event Logs.
+- Missing logging configuration can create investigation visibility gaps.
+- SOC analysts must distinguish observed evidence from assumptions.
