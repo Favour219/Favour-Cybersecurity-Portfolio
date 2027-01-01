@@ -21,6 +21,7 @@ Investigate Windows authentication events and correlate successful logons with u
 | 4647 | User-initiated logoff | Records when a user initiates a logoff |
 | 4672 | Special privileges assigned to a new logon | Helps identify privileged logon sessions |
 
+
 ## Investigation: User Authentication Timeline
 
 ### Investigation Objective
@@ -79,3 +80,67 @@ No specific indicators of malicious activity were identified in the examined eve
 - Matching timestamps alone are insufficient for reliable event correlation.
 - Missing events should be documented rather than assumed.
 - Authentication timelines help SOC analysts reconstruct user activity.
+
+## Investigation: Privileged Service Logon
+
+### Investigation Objective
+
+Correlate a successful Windows service logon with the assignment of sensitive privileges using Event IDs 4624 and 4672.
+
+### Evidence Collected
+
+- Computer Name: DESKTOP-GE2MMDT
+- Account Name: SYSTEM
+- Account Domain: NT AUTHORITY
+- Logon ID: 0x3E7
+- Date and Time: 01/01/2027 02:08:45
+- Logon Type: 5 (Service)
+- Elevated Token: Yes
+
+### Event Correlation
+
+| Event ID | Description | Date and Time |
+|----------|-------------|---------------|
+| 4624 | Successful service logon | 01/01/2027 02:08:45 |
+| 4672 | Special privileges assigned to new logon | 01/01/2027 02:08:45 |
+
+Both events involved the built-in SYSTEM account and shared the same Logon ID (0x3E7).
+
+The matching account, computer name, timestamp, and Logon ID provide strong evidence that the events relate to the same service logon context.
+
+### Privileges Identified
+
+The Event ID 4672 record listed the following privileges:
+
+1. SeAssignPrimaryTokenPrivilege
+2. SeTcbPrivilege
+3. SeSecurityPrivilege
+4. SeTakeOwnershipPrivilege
+5. SeLoadDriverPrivilege
+6. SeBackupPrivilege
+7. SeRestorePrivilege
+8. SeDebugPrivilege
+9. SeAuditPrivilege
+10. SeSystemEnvironmentPrivilege
+11. SeImpersonatePrivilege
+12. SeDelegateSessionUserImpersonatePrivilege
+
+### Analysis
+
+Event ID 4624 recorded a successful service logon involving the built-in SYSTEM account.
+
+Event ID 4672 recorded the assignment of sensitive privileges associated with the same logon context.
+
+The presence of these privileges indicates that the SYSTEM session possesses powerful operating system capabilities.
+
+However, Event ID 4672 records privilege assignment, not the actual use of those privileges.
+
+The activity is consistent with normal Windows service operations.
+
+### Analyst Conclusion
+
+The two events are consistent with a legitimate SYSTEM service logon and associated privilege assignment.
+
+No specific indicators of malicious activity were identified in the examined records.
+
+Further investigation would require examining related service activity, process execution, and privilege usage events.
