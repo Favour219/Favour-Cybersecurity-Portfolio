@@ -89,7 +89,7 @@ Microsoft-Windows-PowerShell/Operational
 
 ### Event ID 4104: Script Block Logging
 
-Event ID 4104 records PowerShell script block content.
+Event ID 4104 can record PowerShell script block content, including code entered by users and code processed internally by PowerShell modules.
 
 The Operational log contained Event ID 4104 records.
 
