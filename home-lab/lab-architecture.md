@@ -49,33 +49,23 @@ Build a controlled cybersecurity home lab for practicing security monitoring, lo
 ## Lab Architecture Diagram
 
 ```text
-                    Internet
-                       |
-                       |
-                +--------------+
-                | Host Laptop  |
-                | Windows 11   |
-                | 16 GB RAM    |
-                +------+-------+
-                       |
-                  VirtualBox
-                  (Hypervisor)
-                       |
-                 NAT Network
-                       |
-                +------+-------+
-                | Windows 11   |
-                |     VM       |
-                | 4 GB RAM     |
-                | 2 vCPUs     |
-                +------+-------+
-                       |
-                    Sysmon
-                       |
-                 Security Data
-                       |
-                +------+-------+
-                | Splunk/Wazuh |
-                |     SIEM     |
-                +--------------+
+          Internet
+             |
+      +------+------+
+      | Host Laptop |
+      | Windows 11  |
+      | 16 GB RAM   |
+      +------+------+
+             |
+         VirtualBox
+        (Hypervisor)
+             |
+         NAT Network
+             |
+      +------+------+
+      | Windows 10  |
+      | SOC-Lab VM  |
+      | 4 GB RAM    |
+      | 2 vCPUs     |
+      +-------------+
 ```
