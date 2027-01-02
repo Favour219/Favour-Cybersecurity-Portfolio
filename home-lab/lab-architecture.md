@@ -27,12 +27,28 @@ Build a controlled cybersecurity home lab for practicing security monitoring, lo
 
 ## Network Configuration
 
-- Network Mode: NAT
-- Purpose: Provide internet access to the Windows VM while keeping the virtual machine separated from the physical network.
+### Adapter 1: Bridged Adapter
+
+- Network Mode: Bridged Adapter
+- Network Interface: Intel(R) Wi-Fi 6 AX200 160MHz
+- Purpose: Provide the Windows SOC-Lab VM with connectivity
+  through the host's physical network.
+- Security Consideration: The VM may be accessible to other
+  devices on the physical network, depending on firewall
+  and network configurations.
+
+### Adapter 2: Host-only Adapter
+
+- Network Mode: Host-only Adapter
+- Network Interface: VirtualBox Host-Only Ethernet Adapter
+- Purpose: Provide a separate virtual network for communication
+  between the host and connected lab virtual machines.
+- Security Consideration: Host-only networking does not
+  independently provide internet connectivity.
 
 ## Security Controls
 
-- Use NAT networking for the initial lab configuration.
+- Document and monitor the Bridged and Host-only network adapters used in the lab.
 - Keep the Windows VM separate from the host system.
 - Take a clean baseline snapshot before conducting security experiments.
 - Avoid storing passwords, credentials, or other sensitive information in the GitHub repository.
@@ -49,23 +65,29 @@ Build a controlled cybersecurity home lab for practicing security monitoring, lo
 ## Lab Architecture Diagram
 
 ```text
-          Internet
-             |
-      +------+------+
-      | Host Laptop |
-      | Windows 11  |
-      | 16 GB RAM   |
-      +------+------+
-             |
-         VirtualBox
-        (Hypervisor)
-             |
-         NAT Network
-             |
-      +------+------+
-      | Windows 10  |
-      | SOC-Lab VM  |
-      | 4 GB RAM    |
-      | 2 vCPUs     |
-      +-------------+
+             Internet
+                |
+         Physical Network
+                |
+        +-------+-------+
+        |  Host Laptop  |
+        |  Windows 11   |
+        |  16 GB RAM    |
+        +-------+-------+
+                |
+            VirtualBox
+           (Hypervisor)
+                |
+        +-------+-------+
+        | Windows 10    |
+        | SOC-Lab VM    |
+        | 4 GB RAM      |
+        | 2 vCPUs       |
+        +-------+-------+
+                |
+       +--------+--------+
+       |                 |
+ Bridged Adapter   Host-only Adapter
+       |                 |
+ Physical Network   Isolated Lab Network
 ```
