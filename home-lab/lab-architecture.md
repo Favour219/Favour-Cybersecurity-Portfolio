@@ -12,14 +12,14 @@ Build a controlled cybersecurity home lab for practicing security monitoring, lo
 - System Type: 64-bit operating system, x64-based processor
 - Operating System: Windows 11
 
-  ## Hypervisor
+## Hypervisor
 
 - Virtualization Software: Oracle VM VirtualBox
 - Purpose: Create and manage virtual machines for the cybersecurity lab
 
 ## Guest Virtual Machine
 
-- Guest Operating System: Windows 11
+- Guest Operating System: Windows 10
 - RAM Allocation: 4 GB
 - CPU Allocation: 2 virtual processors
 - Virtual Disk: 60 GB
@@ -30,7 +30,7 @@ Build a controlled cybersecurity home lab for practicing security monitoring, lo
 - Network Mode: NAT
 - Purpose: Provide internet access to the Windows VM while keeping the virtual machine separated from the physical network.
 
-- ## Security Controls
+## Security Controls
 
 - Use NAT networking for the initial lab configuration.
 - Keep the Windows VM separate from the host system.
