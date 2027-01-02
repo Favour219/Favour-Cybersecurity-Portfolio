@@ -73,6 +73,13 @@ and correlated related Windows Security events.
 - Network Analysis
 - Security Automation
 
+## Home Lab Documentation
+
+My cybersecurity home lab provides a controlled environment for practicing Windows security monitoring, log analysis, and incident investigation.
+
+- [Home Lab Architecture](home-lab/lab-architecture.md)
+- [Windows VM Setup](home-lab/windows-vm-setup.md)
+
 ## Learning Progress
 
 ### 84-Day Cybersecurity Learning Roadmap
